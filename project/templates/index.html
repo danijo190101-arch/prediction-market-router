@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Market Router</title>
+    <style>
+        body { font-family: Arial; padding: 40px; background: #111; color: #eee; }
+        input { padding: 10px; width: 400px; }
+        button { padding: 10px; }
+        .card { margin-top: 20px; padding: 15px; background: #222; border-radius: 8px; }
+    </style>
+</head>
+<body>
+
+<h1>📊 Prediction Market Router</h1>
+
+<form method="POST">
+    <input name="statement" placeholder="e.g. oil above $50" required>
+    <button type="submit">Route</button>
+</form>
+
+{% if result %}
+<div class="card">
+    <h3>Parsed Intent</h3>
+    <pre>{{ result.intent }}</pre>
+</div>
+
+<div class="card">
+    <h3>Best Market</h3>
+    <pre>{{ result.best }}</pre>
+</div>
+
+<div class="card">
+    <h3>All Markets</h3>
+    {% for m in result.markets %}
+        <p>{{ m.source }} | {{ m.title }} | Score: {{ m.score }}</p>
+    {% endfor %}
+</div>
+{% endif %}
+
+</body>
+</html>
